@@ -163,60 +163,76 @@ For each model:
 - 60-second cooldown
 - GPU telemetry sampled every 1 second
 
-## 8. Executing the Original Scripts
+## 8. Executing the Original Experiments
 
-The repository contains four experimental scripts.
+The repository includes four standalone Python benchmark scripts. Static inspection confirms that the scripts do not use `argparse` or `__file__` and that their measurements are written using CSV output variables with relative filenames.
 
-The original command-line interfaces and output-path
-behavior must be verified against the script source
-before rerunning them.
+To avoid overwriting the archived experimental results, execute each benchmark in a separate working directory.
 
-To protect the published CSVs, execute experiments
-from a separate working directory.
+### 8.1 Prepare the output directories
 
 From the repository root:
 
+```bash
 REPO_ROOT="$(pwd)"
+
 mkdir -p reproduction_runs/qwen/context_sweep
 mkdir -p reproduction_runs/qwen/confirmatory_30runs
 mkdir -p reproduction_runs/smollm/context_sweep
 mkdir -p reproduction_runs/smollm/confirmatory_30runs
+```
 
-### 8.1 Qwen2.5-3B Context Sweep
+### 8.2 Qwen2.5-3B context-length sweep
 
+```bash
 cd "$REPO_ROOT/reproduction_runs/qwen/context_sweep"
 
 python "$REPO_ROOT/experiments/context_sweep/qwen3b_kv_context_sweep.py"
+```
 
-### 8.2 SmolLM3-3B Context Sweep
+Expected measured inference runs: 30.
 
+### 8.3 SmolLM3-3B context-length sweep
+
+```bash
 cd "$REPO_ROOT/reproduction_runs/smollm/context_sweep"
 
 python "$REPO_ROOT/experiments/context_sweep/smollm3_3b_context_sweep.py"
+```
 
-### 8.3 Qwen2.5-3B Confirmatory Experiment
+Expected measured inference runs: 30.
 
+### 8.4 Qwen2.5-3B confirmatory experiment
+
+```bash
 cd "$REPO_ROOT/reproduction_runs/qwen/confirmatory_30runs"
 
 python "$REPO_ROOT/experiments/confirmatory_30runs/qwen3b_fp16_2048_30runs.py"
+```
 
-### 8.4 SmolLM3-3B Confirmatory Experiment
+Expected measured inference runs: 60.
 
+### 8.5 SmolLM3-3B confirmatory experiment
+
+```bash
 cd "$REPO_ROOT/reproduction_runs/smollm/confirmatory_30runs"
 
 python "$REPO_ROOT/experiments/confirmatory_30runs/smollm3_3b_fp16_2048_30runs.py"
+```
 
-Important:
+Expected measured inference runs: 60.
 
-These are direct script-invocation examples, not yet
-independently execution-tested commands.
+### 8.6 Important execution notes
 
-Before running them, confirm that each script accepts
-execution without command-line arguments and does not
-write outputs to a hardcoded path.
+- Run one experiment at a time.
+- Confirm that the model weights can be downloaded or are already cached.
+- Ensure sufficient GPU memory is available.
+- Avoid additional GPU-intensive workloads during benchmarking.
+- Monitor GPU temperature, power, and available VRAM.
+- Preserve the original `results/` directory.
+- Record the software and hardware configuration when performing a reproduction.
 
-Run one experiment at a time. Avoid simultaneous GPU
-workloads that could affect the timing measurements.
+The four commands follow the output-path conventions observed in the original source. They have not yet been independently tested in a fresh environment.
 
 ## 9. Published Dataset Structure
 

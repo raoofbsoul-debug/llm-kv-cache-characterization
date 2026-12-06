@@ -1,16 +1,24 @@
-# Original experiment software versions (September 2026)
-#
-# Python: 3.14.4
-# PyTorch build: 2.14.0+cu132
-# Transformers: 5.16.1
-# CUDA runtime reported by PyTorch: 13.2
-#
-# Install a compatible CUDA-enabled PyTorch build separately.
-# See docs/reproducibility.md.
-#
-# This is a core dependency manifest, not yet a verified
-# complete dependency lockfile for all four benchmark scripts.
+cd /home/rog/AI-Engineering-Portfolio/llm-kv-cache-characterization
 
-transformers==5.16.1
+cat > requirements.txt <<'EOF'
+# Dependencies identified from all four benchmark scripts.
+#
+# Original experiment environment:
+# Python: 3.14.4
+# PyTorch: 2.14.0+cu132
+# Transformers: 5.16.1
+# CUDA runtime: 13.2
+#
+# PyTorch CUDA installation:
+# https://pytorch.org/get-started/locally/
+#
+# This is a direct-dependency manifest, not a complete
+# lockfile of the original September 2026 environment.
+
 torch==2.14.0
+transformers==5.16.1
+numpy
+pandas
 scipy
+tqdm
+EOF
