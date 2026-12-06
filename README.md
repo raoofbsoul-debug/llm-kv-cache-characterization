@@ -33,7 +33,7 @@ The models differ in their key/value head counts, resulting in a twofold differe
 
 ## Graphical Abstract
 
-![Graphical abstract](figures/graphical_abstract.png)
+![Graphical abstract](figures/Graphical Abstract Edited.png)
 
 ## KV-Cache Memory Model
 
