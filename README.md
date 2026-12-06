@@ -168,6 +168,22 @@ The original experiments were conducted using FP16 precision on an NVIDIA RTX 40
 
 The repository retains the original benchmark scripts, run-level measurements, GPU telemetry, paired results, statistical summaries, and environment metadata.
 
+## Automated Result Validation
+
+The repository provides an automated validator for checking the integrity of the archived experimental datasets.
+
+Run:
+
+```bash
+python3 scripts/validate_results.py
+```
+
+The script verifies raw-to-paired runtime consistency, recorded speedup calculations, summary sample counts and primary mean values, and the confirmatory paired t-tests.
+
+Successful validation reports `RESULT: PASS` and exits with code `0`. Validation failures are reported with diagnostic messages and exit code `1`.
+
+The validator operates exclusively on archived results; no GPU or model download is required.
+
 ## Research Status
 
 This repository documents the experimental characterization study. Subsequent investigations of allocator-constrained cache feasibility, cache offloading, quantization strategies, and adaptive inference controllers are separate research extensions.
