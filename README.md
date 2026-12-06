@@ -164,9 +164,19 @@ Results should not be generalized directly to other GPU systems, inference engin
 
 This repository documents the experimental characterization study. Subsequent investigations of allocator-constrained cache feasibility, cache offloading, quantization strategies, and adaptive inference controllers are separate research extensions.
 
-## Citation
+## Published Research Article
 
-Formal paper citation and repository release metadata will be added after confirming the final publication details.
+The experiments in this repository support the following peer-reviewed publication:
+
+Bsoul, A. A. R. K., & Alshboul, Y. (2026). Characterizing KV-cache performance in large language model inference: Context length, attention architecture, and GPU memory residency. *Journal of Low Power Electronics and Applications, 16*(4), Article 52. https://doi.org/10.3390/jlpea16040052
+
+**Publication date:** November 3, 2026
+
+**Publisher:** MDPI
+
+**Full article:** https://www.mdpi.com/2079-9268/16/4/52
+
+This repository currently provides the Qwen2.5-3B and SmolLM3-3B experimental components of the published study.
 
 ## Acknowledgments
 

@@ -1,0 +1,26 @@
+
+cff-version: 1.2.0
+message: "If you use these experimental materials, please cite the published article."
+title: "Characterizing KV-Cache Performance in Large Language Model Inference"
+type: dataset
+authors:
+  - family-names: "Bsoul"
+    given-names: "Abed Al Raoof K."
+  - family-names: "Alshboul"
+    given-names: "Yazan"
+repository-code: "https://github.com/raoofbsoul-debug/llm-kv-cache-characterization"
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Bsoul"
+      given-names: "Abed Al Raoof K."
+    - family-names: "Alshboul"
+      given-names: "Yazan"
+  title: "Characterizing KV-Cache Performance in Large Language Model Inference: Context Length, Attention Architecture, and GPU Memory Residency"
+  journal: "Journal of Low Power Electronics and Applications"
+  volume: 16
+  issue: 4
+  year: 2026
+  month: 11
+  doi: "10.3390/jlpea16040052"
+  url: "https://doi.org/10.3390/jlpea16040052"
