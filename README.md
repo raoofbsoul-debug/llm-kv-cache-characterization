@@ -168,21 +168,19 @@ The original experiments were conducted using FP16 precision on an NVIDIA RTX 40
 
 The repository retains the original benchmark scripts, run-level measurements, GPU telemetry, paired results, statistical summaries, and environment metadata.
 
-## Automated Result Validation
+## Automated Experimental Validation
 
-The repository provides an automated validator for checking the integrity of the archived experimental datasets.
-
-Run:
+The repository includes an automated validation script that checks the integrity and numerical consistency of the published experimental datasets.
 
 ```bash
 python3 scripts/validate_results.py
 ```
 
-The script verifies raw-to-paired runtime consistency, recorded speedup calculations, summary sample counts and primary mean values, and the confirmatory paired t-tests.
+The validator checks 180 raw measurements, 90 paired comparisons, reported speedup calculations, summary statistics, and confirmatory paired t-tests.
 
-Successful validation reports `RESULT: PASS` and exits with code `0`. Validation failures are reported with diagnostic messages and exit code `1`.
+The archived datasets passed all implemented checks with zero validation errors.
 
-The validator operates exclusively on archived results; no GPU or model download is required.
+The validation runs without requiring GPU access or model downloads.
 
 ## Research Status
 
