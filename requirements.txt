@@ -1,0 +1,16 @@
+# Original experiment software versions (September 2026)
+#
+# Python: 3.14.4
+# PyTorch build: 2.14.0+cu132
+# Transformers: 5.16.1
+# CUDA runtime reported by PyTorch: 13.2
+#
+# Install a compatible CUDA-enabled PyTorch build separately.
+# See docs/reproducibility.md.
+#
+# This is a core dependency manifest, not yet a verified
+# complete dependency lockfile for all four benchmark scripts.
+
+transformers==5.16.1
+torch==2.14.0
+scipy
