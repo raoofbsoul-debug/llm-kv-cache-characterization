@@ -160,6 +160,14 @@ Differences between the models cannot be attributed exclusively to the number of
 
 Results should not be generalized directly to other GPU systems, inference engines, batching strategies, quantization configurations, or real-world request distributions.
 
+## Reproducibility
+
+Instructions for setting up the experimental environment, executing the Qwen2.5-3B and SmolLM3-3B benchmarks, and interpreting the published datasets are provided in [Reproducibility Instructions](docs/reproducibility.md).
+
+The original experiments were conducted using FP16 precision on an NVIDIA RTX 4080 Laptop GPU with Python 3.14.4, PyTorch 2.14.0+cu132, and Transformers 5.16.1.
+
+The repository retains the original benchmark scripts, run-level measurements, GPU telemetry, paired results, statistical summaries, and environment metadata.
+
 ## Research Status
 
 This repository documents the experimental characterization study. Subsequent investigations of allocator-constrained cache feasibility, cache offloading, quantization strategies, and adaptive inference controllers are separate research extensions.
