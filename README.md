@@ -31,6 +31,10 @@ Experiments compare KV-cache-enabled and cache-disabled inference using two open
 
 The models differ in their key/value head counts, resulting in a twofold difference in theoretical KV-cache storage per token.
 
+## Graphical Abstract
+
+![Graphical abstract](figures/graphical_abstract.png)
+
 ## KV-Cache Memory Model
 
 For a conventional full-length, nonquantized KV cache, theoretical storage is:
@@ -118,6 +122,8 @@ Two-sided paired t-tests indicate statistically significant runtime differences 
 
 Two-sided Wilcoxon signed-rank tests also produce p = 1.8626 × 10^-9 for both confirmatory datasets.
 
+![Speedup](figures/fig1_context_speedup.png)
+
 ## GPU Memory Findings
 
 The experiments record:
@@ -131,6 +137,8 @@ The experiments record:
 The measurements demonstrate that physical VRAM usage, PyTorch allocated memory, and PyTorch reserved memory must be interpreted separately.
 
 Theoretical KV-cache storage is not equivalent to total GPU memory consumption.
+
+![Runtime](figures/fig2_runtime_by_context.png)
 
 ## Data Validation
 
